@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A native Android build of Ticker Town without Unity. It compiles the same engine-agnostic game core
+    (Assets/TickerTown/Core) into a .NET for Android app with a tiny host: a View that shows the
+    480x270 framebuffer, touch and back-button input, SoundPool/MediaPlayer audio and file saves.
+    Build: dotnet publish -c Release (see android/README.md).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>TickerTown.Droid</RootNamespace>
+    <AssemblyName>TickerTown</AssemblyName>
+    <ApplicationTitle>Ticker Town</ApplicationTitle>
+    <ApplicationId>com.tickertown.game</ApplicationId>
+    <ApplicationVersion>7</ApplicationVersion>
+    <ApplicationDisplayVersion>1.5</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <RuntimeIdentifiers>android-arm64;android-arm;android-x64</RuntimeIdentifiers>
+    <!-- The core has warnings-free code already; keep host warnings visible but don't fail on platform analyzers. -->
+    <NoWarn>$(NoWarn);CA1416;CA1422</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(MSBuildThisFileDirectory)../tickertown-sideload.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>tickertown</AndroidSigningKeyAlias>
+    <AndroidSigningKeyPass>tickertown</AndroidSigningKeyPass>
+    <AndroidSigningStorePass>tickertown</AndroidSigningStorePass>
+    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../Assets/TickerTown/Core/**/*.cs" LinkBase="Core" />
+    <!-- pre-rendered 2.5D location art (made with pxl, see tools/art) -->
+    <AndroidAsset Include="../../Assets/TickerTown/Resources/TTArt/*.bytes" Link="Assets/TTArt/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

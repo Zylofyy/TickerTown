@@ -1,0 +1,16 @@
+{
+    "name": "TickerTown.Unity",
+    "rootNamespace": "TickerTown.UnityShell",
+    "references": [
+        "TickerTown.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

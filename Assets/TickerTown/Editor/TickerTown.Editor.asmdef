@@ -1,0 +1,19 @@
+{
+    "name": "TickerTown.Editor",
+    "rootNamespace": "TickerTown.EditorTools",
+    "references": [
+        "TickerTown.Core",
+        "TickerTown.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
